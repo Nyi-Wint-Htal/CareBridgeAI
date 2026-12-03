@@ -1,0 +1,174 @@
+/* =========================================================
+   CareBridge design tokens
+   Light = warm cream "daylight". Dark = soft plum "night garden".
+   Components consume these; they never hard-code colours.
+   ========================================================= */
+
+:root {
+  /* Type */
+  --font-display: 'Fredoka Variable', 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito Variable', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 0.8125rem;   /* 13 */
+  --fs-sm: 0.9375rem;   /* 15 */
+  --fs-md: 1.0625rem;   /* 17 — body */
+  --fs-lg: 1.25rem;     /* 20 */
+  --fs-xl: 1.5rem;      /* 24 */
+  --fs-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.375rem);
+  --fs-3xl: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+  --fs-hero: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem);
+  --lh-tight: 1.12;
+  --lh-body: 1.6;
+
+  /* Space (8pt-ish) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+  --s-10: 80px;
+
+  /* Radius — very rounded */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+
+  /* Layout */
+  --sidebar-w: 272px;
+  --content-max: 1120px;
+  --tabbar-h: 76px;
+
+  /* ---------- Light palette ---------- */
+  --bg: #fff9f1;
+  --bg-deep: #fdf0de;
+  --surface: #ffffff;
+  --surface-2: #fff6ea;
+  --surface-3: #f7eee1;
+  --line: #f0e4d2;
+  --line-strong: #e0cfb6;
+
+  --ink: #23253a;
+  --ink-2: #44475f;
+  --muted: #64677e;
+
+  --primary: #09805d;        /* jade — 4.9:1 with white (AA) */
+  --primary-press: #05603f;
+  --primary-hover: #0a7656;
+  --on-primary: #ffffff;
+  --primary-soft: #dcf6ea;
+  --primary-ink: #086a4d;
+
+  --mint: #5bddb0;
+  --mint-soft: #ddf7ec;
+  --mint-ink: #086a4d;
+  --sun: #ffb020;
+  --sun-soft: #fff0cc;
+  --sun-ink: #7f5200;
+  --lilac: #8b6cf6;
+  --lilac-soft: #efe9ff;
+  --lilac-ink: #5536c4;
+  --sky: #2e9bea;
+  --sky-soft: #ddf0ff;
+  --sky-ink: #155f9c;
+  --coral: #ff6f7d;
+  --coral-soft: #ffe4e6;
+  --coral-ink: #a92b3c;
+
+  --danger: #c9283a;
+  --danger-press: #9c1c2b;
+  --on-danger: #ffffff;
+  --danger-soft: #ffe5e7;
+  --warn-soft: #fff3d1;
+  --warn-ink: #6f4800;
+
+  --art-line: #23253a;
+  --art-paper: #ffffff;
+  --art-muted: #e6dac7;
+
+  --focus: #6a4ce0;
+  --shadow-color: 40 24 8;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06), 0 2px 8px rgb(var(--shadow-color) / 0.05);
+  --shadow-md: 0 2px 6px rgb(var(--shadow-color) / 0.05), 0 12px 32px rgb(var(--shadow-color) / 0.08);
+  --shadow-lg: 0 8px 20px rgb(var(--shadow-color) / 0.08), 0 28px 64px rgb(var(--shadow-color) / 0.14);
+  --scrim: rgb(35 37 58 / 0.42);
+
+  color-scheme: light;
+}
+
+/* ---------- Dark palette: designed, not inverted ---------- */
+[data-theme='dark'] {
+  --bg: #16131f;
+  --bg-deep: #110e19;
+  --surface: #221e30;
+  --surface-2: #2a253b;
+  --surface-3: #332d47;
+  --line: #3a3352;
+  --line-strong: #4e4569;
+
+  --ink: #f6f2ff;
+  --ink-2: #dcd5ee;
+  --muted: #b0a8c8;
+
+  --primary: #45dfa9;
+  --primary-press: #22a57a;
+  --primary-hover: #66e8b9;
+  --on-primary: #0b2a20;
+  --primary-soft: #173a31;
+  --primary-ink: #7ef0c6;
+
+  --mint: #45dfa9;
+  --mint-soft: #173a31;
+  --mint-ink: #7ef0c6;
+  --sun: #ffc24d;
+  --sun-soft: #3a2f17;
+  --sun-ink: #ffd88f;
+  --lilac: #a891ff;
+  --lilac-soft: #2e2752;
+  --lilac-ink: #cfc2ff;
+  --sky: #5db7ff;
+  --sky-soft: #172f4a;
+  --sky-ink: #a6d6ff;
+  --coral: #ff8a95;
+  --coral-soft: #3f2130;
+  --coral-ink: #ffb8bf;
+
+  --danger: #ff6b7a;
+  --danger-press: #d84858;
+  --on-danger: #2a0a10;
+  --danger-soft: #3f1d27;
+  --warn-soft: #3a2f17;
+  --warn-ink: #ffd88f;
+
+  --art-line: #120f1c;
+  --art-paper: #f1ecff;
+  --art-muted: #b9afd6;
+
+  --focus: #c4b5ff;
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.2);
+  --shadow-md: 0 2px 6px rgb(0 0 0 / 0.25), 0 12px 32px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 8px 20px rgb(0 0 0 / 0.3), 0 28px 64px rgb(0 0 0 / 0.45);
+  --scrim: rgb(8 6 14 / 0.66);
+
+  color-scheme: dark;
+}
+
+/* Tone helper: any element with .tone-* exposes --tone / --tone-soft / --tone-ink */
+.tone-mint { --tone: var(--mint); --tone-soft: var(--mint-soft); --tone-ink: var(--mint-ink); }
+.tone-sun { --tone: var(--sun); --tone-soft: var(--sun-soft); --tone-ink: var(--sun-ink); }
+.tone-lilac { --tone: var(--lilac); --tone-soft: var(--lilac-soft); --tone-ink: var(--lilac-ink); }
+.tone-sky { --tone: var(--sky); --tone-soft: var(--sky-soft); --tone-ink: var(--sky-ink); }
+.tone-coral { --tone: var(--coral); --tone-soft: var(--coral-soft); --tone-ink: var(--coral-ink); }

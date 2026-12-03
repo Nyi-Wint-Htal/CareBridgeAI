@@ -1,0 +1,85 @@
+/* =========================================================
+   Medical Explainer
+   ========================================================= */
+.explainer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+.explain-form {
+  display: grid;
+  gap: var(--s-5);
+  position: sticky;
+  top: var(--s-5);
+}
+.explain-submit {
+  display: grid;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 2px dashed var(--line);
+}
+.explain-submit .lang-pill {
+  justify-self: start;
+}
+.explain-result {
+  min-width: 0;
+}
+.explain-empty {
+  border-style: dashed;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+.explain-output {
+  display: grid;
+  gap: var(--s-4);
+}
+.explain-output-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.explain-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  background: var(--sky-soft);
+  color: var(--sky-ink);
+  font-weight: 800;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.explain-term svg {
+  flex: none;
+}
+.explain-output-actions {
+  display: flex;
+  gap: 4px;
+}
+.ai-label {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .explainer-layout {
+    grid-template-columns: 1fr;
+  }
+  .explain-form {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .explain-form.panel {
+    padding: var(--s-5) var(--s-4);
+  }
+  .segmented {
+    grid-template-columns: 1fr;
+  }
+}
