@@ -180,7 +180,9 @@ export function Assistant() {
           </IconButton>
         </form>
         <p id="composer-hint" className="composer-hint">
-          Enter to send · Shift + Enter for a new line · Please avoid names or identifying details.
+          <span className="hint-keys">Enter to send · Shift + Enter for a new line · </span>
+          <span className="hint-touch">Not medical advice · </span>
+          Please avoid names or identifying details.
         </p>
       </div>
 
