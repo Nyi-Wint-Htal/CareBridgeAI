@@ -281,6 +281,19 @@
   box-shadow: none;
   opacity: 1;
 }
+.hint-touch {
+  display: none;
+}
+/* Touch screens: keyboard shortcuts don't apply; show the safety line instead. */
+@media (hover: none) and (pointer: coarse) {
+  .hint-keys {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+    font-weight: 800;
+  }
+}
 .composer-hint {
   padding: 8px var(--s-5) var(--s-4);
   font-size: var(--fs-xs);
@@ -289,29 +302,50 @@
 }
 
 @media (max-width: 860px) {
+  /* The Assistant fills exactly the space between the top bar and the tab
+     bar; the chat window takes whatever the header leaves. */
   .assistant {
-    min-height: auto;
-    gap: var(--s-3);
+    height: calc(100dvh - 66px - var(--tabbar-h) - env(safe-area-inset-bottom) - var(--s-5) - var(--s-3));
+    min-height: 380px;
+    gap: var(--s-2);
+  }
+  .chat-header {
+    gap: var(--s-2);
+  }
+  .chat-id .pip-badge {
+    width: 40px;
+    height: 40px;
   }
   .chat-title {
     font-size: var(--fs-xl);
   }
+  .chat-sub {
+    font-size: var(--fs-xs);
+  }
   .chat-window {
-    /* fit between the mobile top bar, page header and tab bar */
-    height: calc(100dvh - 66px - var(--tabbar-h) - 150px);
-    min-height: 440px;
+    /* min-height: 0 lets this flex item shrink below its content, so the
+       message list (not the page) is what scrolls. */
+    flex: 1 1 auto;
+    min-height: 0;
     border-radius: var(--r-lg);
   }
   .chat-scroll {
     padding: var(--s-4);
     max-height: none;
     min-height: 0;
+    /* Let a swipe continue to the page at the ends of the conversation
+       (iOS Safari otherwise swallows the gesture). */
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .composer {
     margin: 0 var(--s-2);
   }
   .composer-hint {
-    padding-inline: var(--s-3);
+    padding: 6px var(--s-3) var(--s-3);
+  }
+  .assistant > .safety-note {
+    margin-top: 0;
   }
 }
 
@@ -349,5 +383,21 @@
   }
   .chat-header-actions {
     width: 100%;
+    flex-wrap: nowrap;
+  }
+  .chat-header-actions .lang-pill {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px 4px 12px;
+  }
+  .chat-header-actions .lang-pill-label {
+    font-size: var(--fs-xs);
+  }
+  .chat-header-actions .lang-pill select {
+    min-width: 0;
+    flex: 1;
+  }
+  .assistant > .safety-note {
+    display: none;
   }
 }
